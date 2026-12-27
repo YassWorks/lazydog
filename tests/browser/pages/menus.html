@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>Menus</title>
+<!-- A menu that listens only some time after the page is there, one that opens for the pointer and closes for a click, and one that never opens. -->
+<button id="late" aria-expanded="false">Late menu</button>
+<button id="touchy" aria-expanded="false">Touchy menu</button>
+<button id="dead" aria-expanded="false">Dead menu</button>
+<!-- A menu that closes, and a board that drops the line drawn on it, when the window loses or gets the focus. -->
+<button id="shy" aria-expanded="false">Shy menu</button>
+<button id="item" hidden>Shy item</button>
+<p id="log">-</p>
+<div id="board" role="img" aria-label="Board" style="width: 300px; height: 200px; background: #ddd"></div>
+<script>
+  const open = (menu, on) => { menu.setAttribute('aria-expanded', on); log.textContent = on ? `${menu.id} is open` : '-' };
+  const is = menu => menu.getAttribute('aria-expanded') == 'true';
+  let presses = 0;
+  setTimeout(() => {
+    for (const end = performance.now() + 500; performance.now() < end;);
+    late.onclick = () => { open(late, !is(late)); document.title = `late ${++presses}` };
+  }, 150);
+  touchy.onmouseenter = () => open(touchy, true);
+  touchy.onmouseleave = () => open(touchy, false);
+  touchy.onclick = () => open(touchy, !is(touchy));
+  const show = on => { open(shy, on); item.hidden = !on };
+  shy.onclick = () => show(true);
+  item.onclick = () => { show(false); log.textContent = 'item picked' };
+  let from;
+  board.onpointerdown = e => from = e;
+  board.onpointerup = e => { if (from) log.textContent = `line ${e.clientX - from.clientX},${e.clientY - from.clientY}` };
+  onblur = onfocus = () => { from = null; if (is(shy)) show(false) };
+</script>

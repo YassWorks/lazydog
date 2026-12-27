@@ -1,0 +1,9 @@
+{
+  "name": "lazydog",
+  "description": "Claude works in your own Firefox on Windows, signed in as you are. You keep your mouse, your keyboard and your window.",
+  "author": { "name": "YassWorks" },
+  "homepage": "https://github.com/YassWorks/lazydog",
+  "repository": "https://github.com/YassWorks/lazydog",
+  "license": "MIT",
+  "keywords": ["firefox", "browser", "windows", "mcp"]
+}

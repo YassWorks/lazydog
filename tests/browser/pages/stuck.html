@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>Stuck</title>
+<!-- A button whose script keeps the page busy for 6 seconds. -->
+<button onclick="work()">Submit</button> <label>Name <input id="name"></label>
+<p id="done">-</p>
+<script>
+  let orders = 0
+  const work = () => {
+    const end = performance.now() + 6000
+    while (performance.now() < end);
+    done.textContent = `order ${++orders} placed`
+  }
+</script>

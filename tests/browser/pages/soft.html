@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>Soft</title>
+<!-- Like many sites: a link changes the address at once, and the content comes 1 s later, on the same page. A detail changes before that. -->
+<a href="/issues" id="issues">Issues</a>
+<span id="stars"></span>
+<div id="content">the code of the project</div>
+<script>
+  issues.onclick = e => {
+    e.preventDefault()
+    history.pushState(null, '', '/issues')
+    setTimeout(() => stars.textContent = '13 stars', 400)
+    setTimeout(() => {
+      document.title = 'Issues'
+      content.innerHTML = 'the list of issues <input aria-label="Search issues">'
+    }, 1000)
+  }
+</script>

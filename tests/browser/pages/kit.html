@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>Kit</title>
+<!-- One of each kind of input, for agents that work at the same time. -->
+<style>
+  body { font: 15px sans-serif; margin: 16px }
+  .menu { position: relative; display: inline-block }
+  .menu ul { display: none; position: absolute; margin: 0; padding: 8px; width: 120px; background: #fff; border: 1px solid; z-index: 2 }
+  .menu:hover ul { display: block }
+  .box { display: inline-block; width: 150px; padding: 18px; margin: 8px; background: #dde }
+</style>
+<div class="menu"><button>Products</button><ul><li><a href="#beta">Beta item</a></ul></div>
+<label>Keys <input id="keys"></label>
+<label>Country <select id="country"><option>France<option>Japan</select></label>
+<label>Day <input type="date" id="day"></label><br>
+<div class="box" id="from" draggable="true">Drag me</div>
+<div class="box" id="to">Drop zone</div>
+<label>Pick <input type="file" id="pick"></label>
+<button onclick="hidden_pick.click()">Choose a file</button><input type="file" id="hidden_pick" hidden>
+<p id="log">-</p>
+<script>
+  const say = text => log.textContent = text
+  keys.oninput = () => say(`typed ${keys.value.length} letters`)
+  country.onchange = () => say('chose ' + country.value)
+  pick.onchange = () => say('picked ' + pick.files[0].name)
+  hidden_pick.onchange = () => say('picked by button ' + hidden_pick.files[0].name)
+  from.ondragstart = e => e.dataTransfer.setData('text/plain', 'payload')
+  to.ondragover = e => e.preventDefault()
+  to.ondrop = e => {
+    e.preventDefault()
+    const file = e.dataTransfer.files[0]
+    say(file ? 'got file ' + file.name : 'got ' + e.dataTransfer.getData('text/plain'))
+  }
+</script>

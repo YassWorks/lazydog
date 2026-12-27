@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>Lists</title>
+<!-- ?swaps=n: the page puts a fresh list in place of the used one, n times. ?find=ms: it swaps the field that gets the focus. -->
+<label for="sort">Sort</label> <span id="place"></span>
+<p><label for="plain">Plain</label> <select id="plain" onchange="say('plain ' + value)"><option>One<option>Two<option>Three</select>
+<p><label for="leads">Leads on</label> <select id="leads" onchange="location = 'plain.html?' + value"><option>Here<option>There</select>
+<p><label>Find <span id="field"><input id="finder"></span></label>
+<p id="log">-</p>
+<script>
+  const say = text => log.textContent = text
+  const asked = new URLSearchParams(location.search)
+  let swaps = +asked.get('swaps')
+  const list = () => {
+    place.innerHTML = '<select id="sort"><option>Featured<option>Low to High<option>High to Low</select>'
+    sort.onchange = () => swaps-- > 0 ? setTimeout(list, 1) : say('sorted ' + sort.value)
+  }
+  list()
+  if (asked.has('find')) finder.onfocus = () => setTimeout(() => {
+    field.innerHTML = '<input id="fresh" role="combobox" aria-label="Find">'
+    fresh.oninput = () => say('found ' + fresh.value)
+    fresh.focus()
+  }, asked.get('find'))
+</script>

@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>Cover</title>
+<!-- A cookie notice lies over everything. -->
+<style>
+  #cover { position: fixed; inset: 0; background: #0008; z-index: 9; display: grid; place-items: center }
+  #cover div { background: #fff; padding: 30px }
+</style>
+<button onclick="hit('save')">Save</button>
+<input aria-label="Name" onclick="hit('field')">
+<div style="height:1500px"></div>
+<button onclick="hit('low')">Low</button>
+<div id="cover" onclick="hit('COVER')"><div>We use cookies <button onclick="event.stopPropagation(); cover.remove()">Accept cookies</button></div></div>
+<script>
+  const hits = []
+  const hit = what => { hits.push(what); document.title = 'hits ' + hits.join() }
+</script>

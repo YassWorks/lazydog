@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><title>Editors</title>
+<!-- Boxes for rich text, most without a role that says so, as many editors on the web are. -->
+<style>[contenteditable] { border: 1px solid; min-height: 24px; margin: 6px; padding: 2px } p, ul { margin: 2px } iframe { height: 60px }</style>
+<label><input type="radio" name="kind" id="picked">Search</label> <label>Search <input id="search"></label>
+<div onclick="0">
+  <div contenteditable id="bare"><p><br></p></div>
+  <div contenteditable id="old"><p>old words</p></div>
+  <div contenteditable id="named" role="textbox" aria-label="Named"><p>first <b>part</b></p><ul><li>second</li></ul></div>
+  <div contenteditable id="notes" aria-label="Notes"><p>see <a href="#there">the plan</a></p><p>and more</p></div>
+  <div contenteditable id="chat" onkeydown="if (event.key == 'Enter' && !event.shiftKey) { sent.textContent += chat.innerText.trim() + '/'; chat.textContent = ''; event.preventDefault() }"></div>
+</div>
+<!-- An editor for code: no new line but by a drop, and a frame around it with the same role. -->
+<div role="textbox" aria-label="Code"><div contenteditable id="code" role="textbox" aria-label="Lines" style="white-space: pre"
+  onbeforeinput="if (event.inputType != 'insertFromDrop' && /Line|Paragraph/.test(event.inputType)) event.preventDefault()"
+  oninput="if (event.inputType != 'insertFromDrop' && code.innerText.trim().includes('\n')) code.textContent = code.textContent.replaceAll('\n', '')"></div></div>
+<!-- Two that draw their text themselves: a hidden field catches the keys. A text that replaces another one stays as it is, others get a bracket. -->
+<div role="code" class="drawn"><div class="drawn"><textarea aria-label="Without a size" style="position: absolute; width: 0; height: 0; padding: 0; border: 0; outline: 0; resize: none; overflow: hidden"></textarea><pre aria-hidden="true" id="sizeless">old();</pre></div></div>
+<div class="drawn"><textarea aria-label="Thin" style="position: absolute; width: 5px; height: 17px; padding: 0; border: 0; opacity: 0"></textarea><pre aria-hidden="true" id="thin">old();</pre></div>
+<style>.drawn { height: 40px; overflow: hidden }</style>
+<script>
+  for (const field of document.querySelectorAll('textarea')) {
+    const shown = field.nextElementSibling;
+    let all = false, last = '';
+    shown.onclick = () => field.focus();
+    field.onkeydown = e => {
+      if (e.ctrlKey && e.key == 'a') all = true;
+      if (e.key == 'Delete' && all) shown.textContent = last = field.value = '';
+    };
+    field.oninput = () => {
+      if (document.activeElement != field) return;
+      shown.textContent = field.value + (last && !field.value.startsWith(last) ? '' : ')');
+      last = field.value;
+    };
+  }
+</script>
+<div tabindex="0" id="plain">a box that only takes the focus</div>
+<iframe id="whole" title="Whole page" srcdoc="typed before<script>document.designMode = 'on'</script>"></iframe>
+<iframe id="mail" title="Mail" srcdoc="<body contenteditable><p>typed before</p>"></iframe>
+<p>sent: <span id="sent"></span></p>
+<button onclick="log.textContent = [bare, old, named, notes, chat, code, sizeless, thin, whole.contentDocument.body, mail.contentDocument.body].map(e => (e.id || e.ownerDocument.defaultView.frameElement.id) + '=' + e.innerText.trim().replace(/\s*\n\s*/g, '|') + ';').join(' ') + ` search=${search.value}; picked=${picked.checked};`">Dump</button>
+<p id="log">-</p>

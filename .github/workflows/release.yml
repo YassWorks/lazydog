@@ -1,0 +1,72 @@
+# Raise the version in Cargo.toml and push it to main: this builds the program and publishes it.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+concurrency: release
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Look whether this version is new
+        id: version
+        run: |
+          id=$(cargo pkgid)
+          version=${id##*[#@]}
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          new=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq "all(.tag_name != \"v$version\")")
+          echo "new=$new" >> "$GITHUB_OUTPUT"
+
+      - name: Test and build
+        if: steps.version.outputs.new == 'true'
+        run: |
+          cargo test --locked
+          cargo build --release --locked
+
+      - name: Sign where the program was built
+        if: steps.version.outputs.new == 'true'
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: target/release/lazydog.exe
+
+      - name: Publish the plugin
+        if: steps.version.outputs.new == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          mkdir plugin/server
+          cp target/release/lazydog.exe plugin/server/
+          cp LICENSE plugin/
+          cp assets/icon.png plugin/
+          manifest=plugin/.claude-plugin/plugin.json
+          jq --arg version "$VERSION" '.version = $version' "$manifest" > manifest.json
+          mv manifest.json "$manifest"
+          cd plugin
+          git init -q -b plugin
+          git config core.autocrlf false
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Lazy Dog $VERSION"
+          git push -f "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" plugin
+
+      - name: Publish the release
+        if: steps.version.outputs.new == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: gh release create "v$VERSION" target/release/lazydog.exe --target "$GITHUB_SHA" --title "Lazy Dog $VERSION" --generate-notes

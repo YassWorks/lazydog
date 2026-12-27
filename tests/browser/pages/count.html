@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>Count</title>
+<button id="plus">Plus</button> <button id="right">Right</button> <input id="words" aria-label="Words" value="one two three"><p id="log">-</p>
+<script>
+  let clicks = 0, doubles = 0
+  const say = () => log.textContent = `clicks ${clicks} doubles ${doubles}`
+  plus.onclick = () => { clicks++; say() }
+  plus.ondblclick = () => { doubles++; say() }
+  right.oncontextmenu = e => { e.preventDefault(); log.textContent = 'right click' }
+</script>

@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>Sticky</title>
+<!-- Bars at the top and the bottom hide what is scrolled under them. -->
+<style>
+  body { margin: 0; font: 15px sans-serif }
+  header, footer { background: #443; z-index: 5 }
+  header { position: sticky; top: 0; height: 120px }
+  footer { position: fixed; bottom: 0; left: 0; right: 0; height: 140px }
+  header button, footer button { width: 100%; height: 100% }
+  #list div { height: 52px; padding: 8px }
+</style>
+<header><button onclick="hit('HEADER')">Banner</button></header>
+<div id="list"></div>
+<footer><button onclick="hit('FOOTER')">Cookie bar</button></footer>
+<script>
+  const hits = []
+  const hit = what => { hits.push(what); document.title = 'hits ' + hits.join() }
+  list.innerHTML = Array.from({ length: 80 }, (_, i) => `<div><button onclick="hit('row${i}')">Row ${i} open</button></div>`).join('')
+</script>

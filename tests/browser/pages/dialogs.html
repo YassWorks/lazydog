@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>Dialogs</title>
+<p id="log">-</p>
+<button onclick="alert('hello alert'); say('alert closed')">Alert me</button>
+<button onclick="say('confirm ' + confirm('really?'))">Confirm me</button>
+<button onclick="say('prompt ' + prompt('your name?', 'x'))">Prompt me</button>
+<button onclick="window.open('plain.html', 'pop', 'width=400,height=300')">Popup window</button>
+<a href="plain.html" target="_blank">Blank link</a>
+<a href="/get">Download it</a>
+<button onclick="navigator.geolocation.getCurrentPosition(() => say('found'), e => say('not found: ' + e.message))">Where am I</button>
+<button onclick="document.documentElement.requestFullscreen()">Full screen</button>
+<button onclick="modal.showModal()">Open modal</button>
+<dialog id="modal"><p>modal text</p><button onclick="modal.close(); say('modal closed')">Close modal</button></dialog>
+<button onclick="onbeforeunload = e => e.preventDefault(); say('armed')">Arm leaving</button>
+<script>const say = text => log.textContent = text</script>

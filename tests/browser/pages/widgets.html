@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><title>Widgets</title>
+<!-- Things that pages build by themselves. -->
+<style>li { padding: 8px; border: 1px solid; width: 200px; touch-action: none }</style>
+<ul id="cards"><li>Uno<li>Due<li>Tre<li>Quattro</ul>
+<div role="combobox" aria-expanded="false" aria-label="Fancy" tabindex="0" id="fancy" style="border:1px solid;width:200px">choose</div>
+<ul id="choices" role="listbox" hidden></ul>
+<input aria-label="Suggest" id="suggest" autocomplete="off"><div id="ideas"></div>
+<button onclick="menu.hidden = !menu.hidden">Menu</button><div id="menu" hidden><button onclick="document.title = 'entry'">Entry</button></div>
+<button onclick="toast()">Toast</button><div id="toasts"></div>
+<canvas id="canvas" width="200" height="100" style="background:#fc0"></canvas>
+<p id="log">-</p>
+<script>
+  let held = null
+  cards.onpointerdown = e => { held = e.target; held.setPointerCapture(e.pointerId) }
+  cards.onpointermove = e => {
+    for (const card of held ? cards.children : []) {
+      const box = card.getBoundingClientRect()
+      if (card != held && e.clientY > box.top && e.clientY < box.bottom) cards.insertBefore(held, e.clientY > box.top + box.height / 2 ? card.nextSibling : card)
+    }
+  }
+  cards.onpointerup = () => { held = null; log.textContent = 'order ' + [...cards.children].map(card => card.textContent.trim()).join() }
+  fancy.onclick = () => {
+    choices.hidden = false
+    setTimeout(() => choices.innerHTML = '<li role="option">Red<li role="option">Green<li role="option">Blue', 300)
+  }
+  choices.onclick = e => { fancy.textContent = e.target.textContent; choices.innerHTML = ''; choices.hidden = true }
+  suggest.oninput = () => setTimeout(() => ideas.innerHTML = suggest.value && `<div role="option" onclick="suggest.value = this.textContent">${suggest.value} city</div>`, 250)
+  const toast = () => { toasts.textContent = 'Saved!'; setTimeout(() => toasts.textContent = '', 400) }
+  canvas.onclick = e => document.title = `canvas ${e.offsetX} ${e.offsetY}`
+</script>

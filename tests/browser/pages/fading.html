@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><title>Fading</title>
+<!-- What fades in and out without anything on the page moving, and what does not stay. -->
+<style>
+  .box { position: fixed; inset: 0; padding: 140px 20px; background: #dde; opacity: 0; pointer-events: none; transition: opacity .3s }
+  .box.on { opacity: 1; pointer-events: auto }
+  #tip { position: absolute; top: 90px; pointer-events: none; background: #222; color: #fff }
+</style>
+<button onclick="box.classList.add('on')">Open box</button>
+<button onclick="hits.textContent = 'behind'">Behind</button>
+<button onmouseenter="tip.hidden = false" onmouseleave="tip.hidden = true">Tipped</button>
+<button onclick="flash()">Flash</button> <span id="place"></span>
+<p id="hits">hits 0</p>
+<div id="tip" role="tooltip" hidden>words of the tip</div>
+<div class="box" id="box">words of the box <button onclick="box.classList.remove('on')">Close box</button></div>
+<script>
+  // How long after the short lived button went away a press still fell on its place, at most.
+  let went = 0, late = 0
+  const flash = () => {
+    place.innerHTML = '<button>Short lived</button>'
+    went = 0
+    setTimeout(() => { place.innerHTML = ''; went = performance.now() }, 150 + Math.random() * 250)
+  }
+  onmousedown = e => {
+    if (went && e.target.tagName != 'BUTTON') late = Math.max(late, performance.now() - went)
+    hits.textContent = `at most ${late < 80 ? 'a moment' : Math.round(late) + ' ms'} late`
+  }
+</script>

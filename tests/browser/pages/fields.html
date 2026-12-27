@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8"><title>Fields</title>
+<!-- Every kind of field, and fields that change or refuse what they get. "Dump" writes down what each holds. -->
+<style>label { display: block; margin: 6px 0 } .switch { width: 40px; height: 20px; background: #ccc }</style>
+<label>Number <input type="number" id="number"></label>
+<label>Month <input type="month" id="month"></label>
+<label>Week <input type="week" id="week"></label>
+<label>Birthday <input type="date" id="birthday"></label>
+<label>When <input type="datetime-local" id="when"></label>
+<label>Clock <input type="time" id="clock"></label>
+<label>Colour <input type="color" id="colour"></label>
+<label>City <input list="cities" id="city"><datalist id="cities"><option>Paris<option>Parma</datalist></label>
+<label>Short <input maxlength="5" id="short"></label>
+<label>Locked <input readonly value="locked" id="locked"></label>
+<label>Off <input disabled value="off" id="off"></label>
+<label>Secret <input type="password" id="secret"></label>
+<label>Range <input type="range" min="0" max="100" value="10" id="range"></label>
+<label>Steps <input type="range" min="0" max="100" step="25" value="0" id="steps"></label>
+<label>Phone <input id="phone"></label>
+<label>Digits <input id="digits"></label>
+<label>Stubborn <input id="stubborn" value="old"></label>
+<label>Upper <input id="upper"></label>
+<label>Area <textarea id="area"></textarea></label>
+<div contenteditable role="textbox" aria-label="Rich" id="rich" style="border:1px solid;min-height:40px"></div>
+<label>Many <select multiple id="many" size="4"><option>red<option>green<option>blue<option>pink</select></label>
+<label>Grouped <select id="grouped"><option>none<optgroup label="Fruit"><option>apple<option>pear</optgroup><optgroup label="Veg"><option>leek</optgroup></select></label>
+<label>Long list <select id="long"></select></label>
+<label><input type="checkbox" id="terms"> Agree to terms</label>
+<label><input type="checkbox" id="veto"> Veto</label>
+<label><input type="radio" name="plan" id="plan_a"> Plan A</label>
+<label><input type="radio" name="plan" id="plan_b"> Plan B</label>
+<label for="hidden">Hidden tick</label><input type="checkbox" id="hidden" style="position:absolute;opacity:0;width:0;height:0">
+<div role="switch" aria-checked="false" tabindex="0" id="dark" aria-label="Dark mode" class="switch"></div>
+<div role="checkbox" aria-checked="false" tabindex="0" id="custom" aria-label="Custom box" class="switch"></div>
+<button onclick="dump()">Dump</button><pre id="log">-</pre>
+<script>
+  long.innerHTML = Array.from({ length: 250 }, (_, i) => `<option>Item ${i}`).join('')
+  for (const box of [dark, custom]) box.onclick = () => box.setAttribute('aria-checked', box.getAttribute('aria-checked') != 'true')
+  phone.oninput = () => phone.value = phone.value.replace(/\D/g, '').replace(/(\d{3})(?=\d)/g, '$1 ')
+  digits.oninput = () => digits.value = digits.value.replace(/\D/g, '')
+  stubborn.oninput = () => stubborn.value = 'old'
+  upper.oninput = () => { const text = upper.value; setTimeout(() => upper.value = text.toUpperCase()) }
+  veto.onclick = e => e.preventDefault()
+  const held = e => e == many ? [...many.selectedOptions].map(o => o.text).join('+')
+    : e == rich ? rich.innerText : /checkbox|radio/.test(e.type) ? e.checked : e.getAttribute('aria-checked') || e.value.replaceAll('\n', '|')
+  const dump = () => log.textContent = [...document.querySelectorAll('[id]')].filter(e => e != log && e.id != 'cities').map(e => `${e.id}=${held(e)};`).join(' ')
+</script>

@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Inner</title>
+<label id="label">Field <input id="field"></label>
+<select id="pick"><option>one<option>two</select>
+<button id="press">Press</button><p id="log">nothing</p>
+<script>
+  const which = location.search.slice(1)
+  label.firstChild.data = `Field ${which} `
+  pick.setAttribute('aria-label', 'Pick ' + which)
+  press.textContent = 'Press ' + which
+  press.onclick = () => log.textContent = `frame ${which} got ${field.value} ${pick.value}`
+</script>

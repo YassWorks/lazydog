@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>Frames</title>
+<h1>Outer</h1>
+<p>Rated <span aria-label="4.5 out of 5"><span aria-hidden="true">★★★★☆</span></span></p>
+<iframe src="inner.html?same" title="same site" width="600" height="160"></iframe>
+<iframe id="other" title="other site" width="600" height="160"></iframe>
+<div style="height:1500px"></div>
+<iframe id="far" title="far frame" width="600" height="160"></iframe>
+<x-box></x-box>
+<script>
+  other.src = `http://localhost:${location.port}/inner.html?other`
+  far.src = `http://localhost:${location.port}/inner.html?far`
+  customElements.define('x-box', class extends HTMLElement {
+    connectedCallback() {
+      const root = this.attachShadow({ mode: 'closed' })
+      root.innerHTML = '<label>Shadow name <input></label><button>Shadow press</button><p>untouched</p>'
+      root.querySelector('button').onclick = () => root.querySelector('p').textContent = 'shadow says ' + root.querySelector('input').value
+    }
+  })
+</script>

@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>Near</title>
+<!-- The same names again and again, as in the lists of a music player. -->
+<style>
+  body { margin: 0; font: 15px sans-serif }
+  .row { display: flex; width: 700px; height: 64px; align-items: center; gap: 14px }
+  .row span { flex: 1 }
+  aside { position: fixed; right: 20px; top: 10px; width: 300px }
+</style>
+<div id="old"></div><h3>Results</h3><div id="results"></div>
+<aside><b>Gamma</b> <button>Add to playlist</button><p>panel text</p></aside>
+<table><tr><td>Tea<td><button>Edit</button><tr><td>Milk<td><button>Edit</button></table>
+<h4>Billing</h4><label>City <input id="billing"></label>
+<h4>Shipping</h4><label>City <input id="shipping"></label>
+<div style="height:600px"></div>
+<script>
+  const row = (title, text) => `<div class="row"><button aria-label="Play ${title}">p</button><span>${title}</span><button data-hit="${title}">${text}</button></div>`
+  old.innerHTML = Array.from({ length: 18 }, (_, i) => row('Old song ' + i, 'Add to playlist')).join('')
+  results.innerHTML = ['Alpha', 'Beta', 'Gamma', 'Delta'].map(title => row(title, 'Add to Playlist')).join('')
+  onclick = e => {
+    const button = e.target.closest('button')
+    if (button) document.title = 'hit ' + (button.dataset.hit || button.closest('tr')?.cells[0].textContent || 'panel')
+  }
+  oninput = e => document.title = `${e.target.id} ${e.target.value}`
+</script>

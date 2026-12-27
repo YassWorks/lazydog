@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>User page</title>
+<!-- Plays the page the user is on. Its title shows every key that lands in it. -->
+<style>input { position: fixed; inset: 0; width: 100%; font: 40px sans-serif }</style>
+<input id="mine" aria-label="Mine" autofocus>
+<script>mine.oninput = () => document.title = `User page got [${mine.value}]`</script>

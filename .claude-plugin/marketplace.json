@@ -1,0 +1,14 @@
+{
+  "name": "yassworks",
+  "description": "Tools that let Claude work on your Windows PC without taking your mouse.",
+  "owner": { "name": "YassWorks" },
+  "plugins": [
+    {
+      "name": "lazydog",
+      "description": "Claude works in your own Firefox on Windows, signed in as you are. You keep your mouse, your keyboard and your window.",
+      "source": { "source": "url", "url": "https://github.com/YassWorks/lazydog.git", "ref": "plugin" },
+      "homepage": "https://github.com/YassWorks/lazydog",
+      "category": "productivity"
+    }
+  ]
+}

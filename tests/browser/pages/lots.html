@@ -1,0 +1,3 @@
+<!doctype html><meta charset="utf-8"><title>Lots</title>
+<label>Keys <input></label><table id="rows"></table><label>Last <input></label>
+<script>rows.innerHTML = Array.from({ length: 4000 }, (_, i) => `<tr><td>row ${i}<td><a href="#${i}">link ${i}</a><td><button>b${i}</button>`).join('')</script>

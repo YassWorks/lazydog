@@ -1,0 +1,19 @@
+1 ICON "icon.ico"
+
+1 VERSIONINFO
+FILEOS 0x40004
+FILETYPE 1
+{
+  BLOCK "StringFileInfo"
+  {
+    BLOCK "040904B0"
+    {
+      VALUE "FileDescription", "Lazy Dog"
+      VALUE "ProductName", "Lazy Dog"
+    }
+  }
+  BLOCK "VarFileInfo"
+  {
+    VALUE "Translation", 0x409, 1200
+  }
+}

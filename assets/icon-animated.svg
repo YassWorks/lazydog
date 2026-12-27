@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Lazy Dog"><style>
+.ear{transform-origin:176px 276px;animation:twitch 7s infinite}
+.fly{transform-origin:78px 66px;animation:fly 7s infinite}
+.face{transform-origin:256px 512px;animation:breathe 3.5s ease-in-out infinite}
+.nose{transform-origin:256px 398px;animation:boop 7s infinite}
+.flop{transform-origin:360px 230px;animation:flop 7s infinite}
+.ring{opacity:0;transform-origin:256px 396px;animation:ring 7s infinite}
+@keyframes breathe{50%{transform:scale(1.012,1.03)}}
+@keyframes twitch{0%,18%,26%{transform:none}20%{transform:rotate(-9deg)}22%{transform:rotate(7deg)}24%{transform:rotate(-7deg)}
+30%{transform:translateY(16px) scale(1.06,.88)}33%,72%{transform:none}74%{transform:translateY(16px) scale(1.08,.88)}78%{transform:translateY(-9px) scale(.97,1.04)}82%,100%{transform:none}}
+@keyframes fly{0%,30%{transform:none;animation-timing-function:cubic-bezier(.2,.7,.5,1)}38%{transform:translate(96px,-34px) scale(.8) rotate(12deg);animation-timing-function:cubic-bezier(.5,0,.6,1)}
+46%,48%{transform:translate(182px,328px) scale(.6)}49.5%{transform:translate(182px,328px) scale(.52)}51%,58%{transform:translate(182px,328px) scale(.6);animation-timing-function:cubic-bezier(.2,.7,.5,1)}
+66%{transform:translate(90px,-40px) scale(.8) rotate(-12deg);animation-timing-function:cubic-bezier(.5,0,.8,.6)}73%,100%{transform:none}}
+@keyframes boop{0%,48%{transform:none}50%{transform:scale(1.12,.78)}53%{transform:scale(.95,1.08)}56%,100%{transform:none}}
+@keyframes ring{0%,49%{opacity:0;transform:scale(.2)}49.5%{opacity:1;transform:scale(.25)}62%,100%{opacity:0;transform:scale(1)}}
+@keyframes flop{0%,49%{transform:none}52%{transform:rotate(-7deg)}56%{transform:rotate(4deg)}60%,73%{transform:none}76%{transform:rotate(5deg)}80%{transform:rotate(-2deg)}84%,100%{transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><clipPath id="edge"><rect width="512" height="512" rx="116"/></clipPath><g clip-path="url(#edge)"><rect width="512" height="512" fill="#F4B942"/><g class="face"><path d="M32 524C32 322 126 214 256 214C386 214 480 322 480 524Z" fill="#F8EAD4"/><g class="flop"><path d="M344 214C396 176 474 216 498 306C516 382 494 456 454 454C412 452 418 388 398 340C380 296 312 240 344 214Z" fill="#5B3A2B"/></g><path d="M256 388C332 388 374 430 374 524L138 524C138 430 180 388 256 388Z" fill="#FFF8EC"/><g class="nose"><path d="M210 376C222 362 290 362 302 376C318 396 284 434 256 434C228 434 194 396 210 376Z" fill="#1B1920"/></g><path d="M256 430v22M256 454c-13 20-43 20-55 3M256 454c13 20 43 20 55 3" fill="none" stroke="#1B1920" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 352q31 28 64 4M326 356q33 24 60-2" fill="none" stroke="#1B1920" stroke-width="17" stroke-linecap="round"/></g>
+<circle class="ring" cx="256" cy="396" r="190" fill="none" stroke="#D97757" stroke-width="14"/><g class="fly"><g class="ear"><g transform="translate(0 0) rotate(0 200 280)"><g transform="translate(78 66) rotate(-4)" ><path d="M21.79 20.14A12.98 12.98 0 0 0 0 29.67L0 169.66A14.98 14.98 0 0 0 24.92 180.87L45.98 162.2A5.9 5.9 0 0 1 55.25 164.14L83.53 225.26A11.8 11.8 0 0 0 99.23 230.99L113.19 224.48A11.8 11.8 0 0 0 118.88 208.78L92.44 152.36A5.9 5.9 0 0 1 97.78 143.96L123.48 143.96A12.63 12.63 0 0 0 132.05 122.05Z" fill="#D97757" stroke="#fff" stroke-width="17.700000000000003" stroke-linejoin="round" paint-order="stroke"/></g></g></g></g></g></svg>

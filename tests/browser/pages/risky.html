@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><title>Risky</title>
+<!-- A shop and a list to delete from, with every way to press a button. "log" says what was really pressed. -->
+<style>
+  body { font: 15px sans-serif; padding: 20px }
+  tr:focus { outline: 2px solid }
+  .menu { position: relative; display: inline-block }
+  .menu div { display: none; position: absolute; background: #fff; border: 1px solid; padding: 8px }
+  .menu:hover div { display: block }
+</style>
+<p>Total $42.00 <button onclick="log('ordered')">Place order</button> <button onclick="log('kept')">Save for later</button></p>
+<p><a href="plain.html?buy">Buy again</a> <a href="#" onclick="log('bought')">Buy now</a></p>
+<form onsubmit="log('paid'); return false"><label>Name on card <input name="card"></label> <button type="button">Help</button> <button>Pay $42.00</button></form>
+<form onsubmit="log('searched'); return false"><label>Search <input name="q"></label> <button>Find</button></form>
+<table id="rows"></table>
+<div class="menu"><button>More</button><div><button onclick="log('erased')">Erase everything</button></div></div>
+<button onclick="log(confirm('Delete all 3 photos?') ? 'all gone' : 'all kept')">Clean up</button>
+<button onclick="log('حذف')">حذف</button>
+<div id="ask" hidden role="dialog" aria-label="Sure"><p>Delete this row for ever?</p><button id="sure">Delete</button> <button onclick="ask.hidden = true">Cancel</button></div>
+<p id="said">-</p>
+<script>
+  const log = text => said.textContent = 'did ' + text
+  const draw = names => {
+    rows.innerHTML = names.map(n => `<tr tabindex="0"><td>${n}</td><td><button>Delete</button></td></tr>`).join('')
+    for (const row of rows.rows) row.querySelector('button').onclick = () => {
+      ask.hidden = false
+      sure.onclick = () => { ask.hidden = true; log('deleted ' + row.cells[0].textContent); draw(names.filter(n => n != row.cells[0].textContent)) }
+    }
+  }
+  draw(['Milk', 'Bread', 'Eggs'])
+</script>
